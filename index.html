@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TranslateX — Translate Anything, Instantly</title>
+<meta name="description" content="TranslateX is a fast, free language translation tool with text-to-speech, instant copy, and support for 30+ languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated gradient mesh backdrop -->
+<div class="mesh-bg" aria-hidden="true">
+  <div class="mesh-blob blob-1"></div>
+  <div class="mesh-blob blob-2"></div>
+  <div class="mesh-blob blob-3"></div>
+</div>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo" aria-label="TranslateX home">
+      <svg class="logo-mark" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FF3D7F"/>
+            <stop offset="55%" stop-color="#7B61FF"/>
+            <stop offset="100%" stop-color="#00E6C3"/>
+          </linearGradient>
+        </defs>
+        <path d="M3 11L14 11" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M9 5L9 11" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M5 17C5 17 7 11 9 11C11 11 13 17 13 17" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M31 23L20 23" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M25 29L25 23" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M29 17C29 17 27 23 25 23C23 23 21 17 21 17" stroke="url(#logoGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-text">Translate<span class="logo-x">X</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#translate">Translate</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#translate" class="nav-cta">Start translating</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Free &middot; 30+ languages &middot; No sign-up</p>
+      <h1 class="hero-title">
+        <span class="static-line">Say it once.</span>
+        <span class="morph-line">
+          <span class="morph-word" id="morphWord">Hear it everywhere</span>
+        </span>
+      </h1>
+      <p class="hero-sub">TranslateX turns your text into 30+ languages in real time, reads it back out loud, and copies it to your clipboard in one tap. Built for speed. Built for free.</p>
+      <div class="hero-actions">
+        <a href="#translate" class="btn btn-primary magnetic">
+          <span>Try it now</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#how" class="btn btn-ghost">See how it works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Languages</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">0&#36;</span><span class="stat-label">Cost</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">&lt;1s</span><span class="stat-label">Avg. response</span></div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ===== TRANSLATOR APP ===== -->
+  <section class="translator-section" id="translate">
+    <div class="section-head reveal">
+      <p class="eyebrow">The tool</p>
+      <h2>Type. Pick languages. Translate.</h2>
+    </div>
+
+    <div class="translator-card reveal">
+      <div class="translator-toolbar">
+        <div class="lang-select-wrap">
+          <label for="sourceLang" class="sr-only">Source language</label>
+          <select id="sourceLang" class="lang-select"></select>
+        </div>
+
+        <button id="swapBtn" class="swap-btn" aria-label="Swap languages" title="Swap languages">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 7L18 7M18 7L13 2M18 7L13 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 13L2 13M2 13L7 8M2 13L7 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="lang-select-wrap">
+          <label for="targetLang" class="sr-only">Target language</label>
+          <select id="targetLang" class="lang-select"></select>
+        </div>
+      </div>
+
+      <div class="translator-panels">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-label">Your text</span>
+            <span class="char-count" id="charCount">0 / 500 bytes</span>
+          </div>
+          <textarea id="sourceText" class="panel-text" placeholder="Type or paste anything you want to translate… (max 500 bytes)" maxlength="500" aria-label="Text to translate"></textarea>
+          <div class="panel-foot">
+            <button class="icon-btn" id="speakSource" title="Listen to source text" aria-label="Listen to source text">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 6.5V11.5H5L9.5 15.5V2.5L5 6.5H2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.5 6C13.5 7 13.5 11 12.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button class="icon-btn" id="clearSource" title="Clear text" aria-label="Clear text">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="translate-btn magnetic" id="translateBtn">
+          <span class="translate-btn-label">Translate</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+
+        <div class="panel panel-output">
+          <div class="panel-head">
+            <span class="panel-label">Translation</span>
+            <span class="detected-tag" id="detectedTag" hidden></span>
+          </div>
+          <div id="outputText" class="panel-text panel-output-text" aria-live="polite" data-placeholder="Your translation will appear here…"></div>
+          <div class="panel-foot">
+            <button class="icon-btn" id="speakOutput" title="Listen to translation" aria-label="Listen to translation">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 6.5V11.5H5L9.5 15.5V2.5L5 6.5H2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12.5 6C13.5 7 13.5 11 12.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button class="icon-btn copy-btn" id="copyOutput" title="Copy translation" aria-label="Copy translation">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="6.5" y="6.5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M11.5 6.5V4C11.5 3.17157 10.8284 2.5 10 2.5H4C3.17157 2.5 2.5 3.17157 2.5 4V10C2.5 10.8284 3.17157 11.5 4 11.5H6.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="copy-tooltip" id="copyTooltip">Copied!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="api-status" id="apiStatus" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features" id="features">
+    <div class="section-head reveal">
+      <p class="eyebrow">Why TranslateX</p>
+      <h2>Everything you need. Nothing you don't.</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="--accent:#FF3D7F">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 11H19.5" stroke="currentColor" stroke-width="1.6"/><path d="M11 2.5C13.2 4.9 14.5 7.8 14.5 11C14.5 14.2 13.2 17.1 11 19.5C8.8 17.1 7.5 14.2 7.5 11C7.5 7.8 8.8 4.9 11 2.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <h3>30+ languages</h3>
+        <p>From Spanish to Swahili — translate between dozens of languages with a clean, simple language picker.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="--accent:#7B61FF">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 8V14H6.5L11 18V4L6.5 8H3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.5 7C16 8.5 16 13.5 14.5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 4.5C19.5 7 19.5 15 17 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Hear it spoken</h3>
+        <p>Built-in text-to-speech reads both your original text and the translation out loud, in-browser.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="--accent:#00E6C3">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="7.5" y="7.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M14 7.5V5.5C14 4.39543 13.1046 3.5 12 3.5H5.5C4.39543 3.5 3.5 4.39543 3.5 5.5V12C3.5 13.1046 4.39543 14 5.5 14H7.5" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <h3>One-tap copy</h3>
+        <p>Copy any translation straight to your clipboard — no triple-click text selection required.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="--accent:#FFB800">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2.5L3 6.5V11C3 15.5 6.5 18.5 11 19.5C15.5 18.5 19 15.5 19 11V6.5L11 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 11L10.2 13.2L14.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Privacy-first</h3>
+        <p>Powered by open-source machine translation. No account, no tracking, no text storage.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how" id="how">
+    <div class="section-head reveal">
+      <p class="eyebrow">Under the hood</p>
+      <h2>Three steps. Zero friction.</h2>
+    </div>
+    <div class="how-track">
+      <div class="how-step reveal">
+        <span class="how-num">01</span>
+        <h3>Type your text</h3>
+        <p>Drop in a sentence or a short paragraph — up to 500 bytes per request (roughly 80-100 words in English; fewer for non-Latin scripts).</p>
+      </div>
+      <div class="how-connector" aria-hidden="true"></div>
+      <div class="how-step reveal">
+        <span class="how-num">02</span>
+        <h3>Pick your languages</h3>
+        <p>Choose a source language and a target from 30+ supported languages.</p>
+      </div>
+      <div class="how-connector" aria-hidden="true"></div>
+      <div class="how-step reveal">
+        <span class="how-num">03</span>
+        <h3>Get your translation</h3>
+        <p>TranslateX calls an open-source translation engine and returns your result in under a second.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="section-head reveal">
+      <p class="eyebrow">Good to know</p>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item">
+        <summary>Is TranslateX really free?</summary>
+        <p>Yes. TranslateX runs on MyMemory's free translation API. There's no paywall and no sign-up — the free tier includes a daily usage cap (a few thousand characters per visitor), which is generous for normal use.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How accurate are the translations?</summary>
+        <p>TranslateX uses open-source neural machine translation. It's strong for everyday text and common language pairs, though it won't always match the nuance of a professional human translator for highly technical or idiomatic text.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it store what I type?</summary>
+        <p>No. Text is sent directly to the translation engine over a secure connection for processing and is not stored by TranslateX afterward.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why did my translation fail?</summary>
+        <p>The free translation engine is occasionally rate-limited or briefly unavailable during heavy traffic. If that happens, wait a few seconds and try again — TranslateX will tell you exactly what went wrong.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-final reveal">
+    <h2>Your words, in any language.</h2>
+    <p>No sign-up. No card. Just type and go.</p>
+    <a href="#translate" class="btn btn-primary magnetic">
+      <span>Open the translator</span>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-text">Translate<span class="logo-x">X</span></span>
+      <p>Free, open language translation for everyone.</p>
+    </div>
+    <p class="footer-credit">Translation powered by the MyMemory translation API.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
